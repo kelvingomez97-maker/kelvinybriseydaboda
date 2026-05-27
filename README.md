@@ -5,117 +5,424 @@ Nuestra Boda
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boda Kelvin & Briseyda</title>
+
+<title>Nuestra Boda</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
 <style>
-:root{--vino:#6D1028;--dorado:#C9A86A;--marfil:#F8F4EE;}
-body{margin:0;font-family:Montserrat,sans-serif;background:var(--marfil);color:#333}
-.hero{height:100vh;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('imagenes/portada.jpg') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white}
-.hero h1{font-family:'Great Vibes',cursive;font-size:4rem;margin:0}
-.amp{font-size:3rem;color:var(--dorado)}
-.section{padding:70px 20px;text-align:center}
-.titulo{color:var(--vino)}
-.decor{width:120px;height:2px;background:var(--dorado);margin:15px auto 30px}
-.count{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
-.box{background:white;padding:20px;border-radius:12px;min-width:90px}
-.num{font-size:2rem;color:var(--vino);font-weight:bold}
-.btn{background:var(--vino);color:white;padding:12px 24px;text-decoration:none;border-radius:30px;display:inline-block}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:900px;margin:auto}
-.card{background:white;padding:25px;border-radius:15px}
-.slider{display:flex;overflow:auto;gap:15px;padding:10px}
-.slider img{height:350px;border-radius:12px}
-footer{background:var(--vino);color:white;padding:40px;text-align:center}
+
+:root{
+    --vino:#6D1028;
+    --vino-oscuro:#4A081A;
+    --dorado:#C9A86A;
+    --marfil:#F8F4EE;
+    --texto:#3A3A3A;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:var(--marfil);
+    color:var(--texto);
+}
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+    url("https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1500&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content{
+    animation:fadeIn 2s ease;
+}
+
+.hero h1{
+    font-family:'Great Vibes',cursive;
+    font-size:5rem;
+    margin-bottom:10px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    letter-spacing:2px;
+}
+
+.section{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.titulo{
+    color:var(--vino);
+    font-size:2.2rem;
+    margin-bottom:25px;
+}
+
+.decoracion{
+    width:120px;
+    height:2px;
+    background:var(--dorado);
+    margin:0 auto 40px;
+}
+
+.fecha{
+    font-size:1.4rem;
+    margin-top:20px;
+}
+
+.contador{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.box{
+    background:white;
+    width:120px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.numero{
+    font-size:2rem;
+    font-weight:700;
+    color:var(--vino);
+}
+
+.historia{
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
+}
+
+.detalles{
+    max-width:900px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.card h3{
+    color:var(--vino);
+    margin-bottom:15px;
+}
+
+.btn{
+    display:inline-block;
+    background:var(--vino);
+    color:white;
+    text-decoration:none;
+    padding:14px 28px;
+    border-radius:30px;
+    margin-top:20px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:var(--vino-oscuro);
+}
+
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.galeria img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.formulario{
+    max-width:500px;
+    margin:auto;
+}
+
+.formulario input,
+.formulario textarea{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.formulario button{
+    border:none;
+    cursor:pointer;
+}
+
+footer{
+    background:var(--vino);
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.frase{
+    font-family:'Great Vibes',cursive;
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:3.5rem;
+}
+
+}
+
 </style>
 </head>
 <body>
 
 <section class="hero">
-<div>
+
+<div class="hero-content">
+
 <p>Con la bendición de Dios y nuestras familias</p>
-<h1>Kelvin Rodriguez</h1>
-<div class="amp">&</div>
-<h1>Briseyda Urbina</h1>
-<p>19 de diciembre de 2026</p>
-<p>¡Nos Casamos!</p>
+
+<h1>Kelvin Rodriguez & Briseyda Urbina</h1>
+
+<p>Tenemos el honor de invitarte a nuestra boda</p>
+
+<div class="fecha">
+19 de Diciembre de 2026
 </div>
-</section>
 
-<section class="section">
-<h2 class="titulo">Cuenta Regresiva</h2><div class="decor"></div>
-<div class="count">
-<div class="box"><div class="num" id="d">0</div>Días</div>
-<div class="box"><div class="num" id="h">0</div>Horas</div>
-<div class="box"><div class="num" id="m">0</div>Minutos</div>
-<div class="box"><div class="num" id="s">0</div>Segundos</div>
 </div>
+
 </section>
 
 <section class="section">
-<h2 class="titulo">Nuestro Gran Día</h2><div class="decor"></div>
-<p>Después de escribir juntos una hermosa historia de amor, hemos decidido unir nuestras vidas para siempre.</p>
+
+<h2 class="titulo">Cuenta Regresiva</h2>
+<div class="decoracion"></div>
+
+<div class="contador">
+
+<div class="box">
+<div class="numero" id="dias">0</div>
+<div>Días</div>
+</div>
+
+<div class="box">
+<div class="numero" id="horas">0</div>
+<div>Horas</div>
+</div>
+
+<div class="box">
+<div class="numero" id="minutos">0</div>
+<div>Minutos</div>
+</div>
+
+<div class="box">
+<div class="numero" id="segundos">0</div>
+<div>Segundos</div>
+</div>
+
+</div>
+
 </section>
 
 <section class="section">
-<h2 class="titulo">Detalles del Evento</h2><div class="decor"></div>
-<div class="cards">
+
+<h2 class="titulo">Nuestra Historia</h2>
+<div class="decoracion"></div>
+
+<div class="historia">
+
+<p>
+Todo comenzó con un encuentro que cambió nuestras vidas.
+Con el paso del tiempo descubrimos que éramos el hogar del otro.
+Hoy queremos celebrar junto a ustedes el inicio de una nueva etapa,
+unidos por el amor, la fe y nuestros sueños.
+</p>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="titulo">Detalles del Evento</h2>
+<div class="decoracion"></div>
+
+<div class="detalles">
+
 <div class="card">
-<h3>Ceremonia Religiosa</h3>
-<p>3:00 PM</p>
-<p>Parroquia San Bartolomé Apóstol</p>
-<p>Perulapía, Cuscatlán</p>
-<a class="btn" href="#">Ver ubicación</a>
+<h3>Ceremonia</h3>
+<p>4:00 PM</p>
+<p>Nombre de la Iglesia</p>
+<p>Dirección</p>
+
+<a class="btn" href="#" target="_blank">
+Ver ubicación
+</a>
 </div>
+
 <div class="card">
 <h3>Recepción</h3>
-<p>5:00 PM</p>
-<p>Restaurante Entre Fincas</p>
-<p>Cuscatlán, El Salvador</p>
-<a class="btn" href="#">Ver ubicación</a>
+<p>6:00 PM</p>
+<p>Nombre del Salón</p>
+<p>Dirección</p>
+
+<a class="btn" href="#" target="_blank">
+Ver ubicación
+</a>
 </div>
+
 </div>
+
 </section>
 
 <section class="section">
-<h2 class="titulo">Galería</h2><div class="decor"></div>
-<div class="slider">
-<img src="imagenes/portada.jpg">
-<img src="imagenes/propuesta.jpg">
-<img src="imagenes/fogata.jpg">
-<img src="imagenes/caminando.jpg">
-<img src="imagenes/floral.jpg">
+
+<h2 class="titulo">Código de Vestimenta</h2>
+<div class="decoracion"></div>
+
+<h3>Formal Elegante</h3>
+
+<p style="margin-top:15px;">
+Agradecemos evitar colores blanco y marfil.
+</p>
+
+</section>
+
+<section class="section">
+
+<h2 class="titulo">Nuestra Playlist</h2>
+<div class="decoracion"></div>
+
+<p>
+Escucha las canciones que han acompañado nuestra historia.
+</p>
+
+<a class="btn"
+href="https://open.spotify.com"
+target="_blank">
+Escuchar Playlist
+</a>
+
+</section>
+
+<section class="section">
+
+<h2 class="titulo">Galería</h2>
+<div class="decoracion"></div>
+
+<div class="galeria">
+
+<img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf" alt="">
+<img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486" alt="">
+<img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" alt="">
+<img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed" alt="">
+
 </div>
+
 </section>
 
 <section class="section">
-<h2 class="titulo">Nuestra Playlist</h2><div class="decor"></div>
-<a class="btn" href="#">Agregar Spotify después</a>
-</section>
 
-<section class="section">
-<h2 class="titulo">Mesa de Regalos</h2><div class="decor"></div>
-<p>Tu presencia es nuestro mejor regalo. Si deseas tener un detalle adicional, hemos elegido la modalidad regalo de sobre.</p>
-</section>
+<h2 class="titulo">Confirma tu Asistencia</h2>
+<div class="decoracion"></div>
 
-<section class="section">
-<h2 class="titulo">Confirma tu Asistencia</h2><div class="decor"></div>
-<a class="btn" href="https://wa.me/50361614079?text=Hola%20Kelvin%20y%20Briseyda,%20confirmo%20mi%20asistencia%20a%20su%20boda.">Confirmar por WhatsApp</a>
+<form class="formulario">
+
+<input type="text" placeholder="Nombre completo">
+
+<input type="number" placeholder="Número de invitados">
+
+<textarea rows="4" placeholder="Mensaje para los novios"></textarea>
+
+<button class="btn">
+Confirmar Asistencia
+</button>
+
+</form>
+
 </section>
 
 <footer>
-<p>"Y ahora permanecen la fe, la esperanza y el amor; pero el mayor de ellos es el amor."</p>
+
+<div class="frase">
+"Y ahora permanecen la fe, la esperanza y el amor;
+pero el mayor de ellos es el amor."
+</div>
+
 <p>1 Corintios 13:13</p>
-<p>Kelvin Rodriguez & Briseyda Urbina</p>
+
+<br>
+
+<p>Kelvin & Briseyda</p>
+
 </footer>
 
 <script>
-const fecha=new Date("December 19, 2026 15:00:00").getTime();
-setInterval(()=>{
-let n=new Date().getTime(),d=fecha-n;
-document.getElementById('d').innerHTML=Math.floor(d/86400000);
-document.getElementById('h').innerHTML=Math.floor((d%86400000)/3600000);
-document.getElementById('m').innerHTML=Math.floor((d%3600000)/60000);
-document.getElementById('s').innerHTML=Math.floor((d%60000)/1000);
+
+const fechaBoda =
+new Date("December 19, 2026 16:00:00").getTime();
+
+setInterval(() => {
+
+const ahora = new Date().getTime();
+const diferencia = fechaBoda - ahora;
+
+document.getElementById("dias").innerHTML =
+Math.floor(diferencia/(1000*60*60*24));
+
+document.getElementById("horas").innerHTML =
+Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+
+document.getElementById("minutos").innerHTML =
+Math.floor((diferencia%(1000*60*60))/(1000*60));
+
+document.getElementById("segundos").innerHTML =
+Math.floor((diferencia%(1000*60))/1000);
+
 },1000);
+
 </script>
+
 </body>
 </html>
